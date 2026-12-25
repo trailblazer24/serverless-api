@@ -4,6 +4,18 @@ variable "project_id" {
   default     = "flash-gasket-486800-p9"
 }
 
+variable "github_repo" {
+  description = "GitHub repository in owner/repo format authorized for WIF"
+  type        = string
+  default     = "trailblazer24/serverless-api"
+}
+
+variable "tfstate_bucket" {
+  description = "GCS bucket storing Terraform remote state"
+  type        = string
+  default     = "flash-gasket-486800-p9-tfstate"
+}
+
 variable "region" {
   description = "Default GCP Region for compute and storage"
   type        = string

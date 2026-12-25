@@ -13,46 +13,48 @@ resource "google_bigquery_dataset" "telemetry_dataset" {
 
 resource "google_bigquery_table" "telemetry_table_optimized" {
   dataset_id          = google_bigquery_dataset.telemetry_dataset.dataset_id
-  table_id            = var.bigquery_table_id
-  deletion_protection = false
+  table_id            = "telemetry_events_optimized"
+  deletion_protection = true
 
   time_partitioning {
     type  = "DAY"
     field = "timestamp"
   }
 
-  clustering = ["device_type", "event_type"]
+  clustering = ["device_type"]
 
   schema = jsonencode([
     {
-      name = "event_id"
-      type = "STRING"
-      mode = "REQUIRED"
+      name = "timestamp"
+      type = "TIMESTAMP"
     },
     {
-      name = "device_id"
+      name = "user_id"
       type = "STRING"
-      mode = "REQUIRED"
     },
     {
-      name = "device_type"
+      name = "session_id"
       type = "STRING"
-      mode = "NULLABLE"
     },
     {
       name = "event_type"
       type = "STRING"
-      mode = "REQUIRED"
     },
     {
-      name = "timestamp"
-      type = "TIMESTAMP"
-      mode = "REQUIRED"
+      name = "coordinate_x"
+      type = "FLOAT"
     },
     {
-      name = "metadata"
+      name = "coordinate_y"
+      type = "FLOAT"
+    },
+    {
+      name = "coordinate_z"
+      type = "FLOAT"
+    },
+    {
+      name = "device_type"
       type = "STRING"
-      mode = "NULLABLE"
     }
   ])
 }

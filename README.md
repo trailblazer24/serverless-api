@@ -1,4 +1,4 @@
-# Serverless Event-Driven Data Pipeline
+# Serverless Event-Driven Data Pipeline & Autonomous AI agent
 A scale-to-zero event streaming backend and autonomous telemetry observability platform built on Google Cloud Platform (GCP). The system ingests high-velocity distributed telemetry via asynchronous message buffering, processes real-time events into a partitioned BigQuery data warehouse, and integrates an autonomous Gemini AI agent utilizing tool-calling to evaluate logs and dynamically resolve errors.
 
 ## System Architecture & Tech Stack
@@ -49,6 +49,8 @@ All core cloud infrastructure is declared programmatically in /terraform:
    - cloud_run.tf : manages IAM permissions, autoscaling and container runtime
    - ci.yml : Automated Github Actions pipeline runs tests with every pull request and push
               to ensure changes do not break the fundamental infrastructure.
+
+## Testing & Results
 
 ## Local Development Setup
 1. Clone & Set Up Environment
