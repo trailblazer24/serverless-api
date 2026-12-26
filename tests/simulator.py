@@ -1,7 +1,8 @@
-import time
 import json
 import random
-from datetime import datetime, timezone
+import time
+from datetime import UTC, datetime
+
 from google.cloud import pubsub_v1
 
 PROJECT_ID = "flash-gasket-486800-p9"
@@ -20,7 +21,7 @@ try:
         user_id = random.choice(user_sessions)
 
         payload = {
-            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "timestamp": datetime.now(UTC).isoformat(),
             "user_id": user_id,
             "session_id": f"sess_{user_id.split('_')[1]}",
             "event_type": random.choice(["player_movement", "item_interaction", "ui_click"]),

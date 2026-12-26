@@ -1,9 +1,8 @@
 import json
 import os
-import time
-from google.cloud import secretmanager
-from google.cloud import bigquery
+
 from cachetools import TTLCache
+from google.cloud import bigquery, secretmanager
 
 
 class BigQueryService:

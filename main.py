@@ -1,9 +1,7 @@
-import os
-import json
-from typing import List, Optional
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
 from google.cloud import firestore
+from pydantic import BaseModel
+
 import bigquery_service
 
 app = FastAPI()
@@ -14,21 +12,21 @@ db = firestore.Client()
 class UserPayload(BaseModel):
     name: str
     email: str
-    role: Optional[str] = "user"
+    role: str | None = "user"
 
 class TelemetryPayload(BaseModel):
     device_id: str
     event_type: str
     timestamp: str
-    metadata: Optional[dict] = None
+    metadata: dict | None = None
 
 class BatchTelemetryPayload(BaseModel):
-    events: List[TelemetryPayload]
+    events: list[TelemetryPayload]
 
 class AlertPayload(BaseModel):
     severity: str
     message: str
-    details: Optional[dict] = None
+    details: dict | None = None
 
 
 # --- 1. Root & System Health Probes ---
@@ -47,7 +45,7 @@ def health_readiness():
         db.collection("health").document("ping").get()
         return {"status": "ready", "database": "connected"}
     except Exception as e:
-        raise HTTPException(status_code=503, detail=f"Database unready: {str(e)}")
+        raise HTTPException(status_code=503, detail=f"Database unready: {e!s}")
 
 
 # --- 2. User Management (Firestore CRUD - Fully Isolated Path) ---

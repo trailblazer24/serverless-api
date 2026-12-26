@@ -1,4 +1,5 @@
 import os
+
 from google.cloud import firestore
 
 # Uses Application Default Credentials (ADC) or project default
@@ -19,7 +20,7 @@ def cleanup_leftover_test_users():
     for doc in docs:
         doc_id = doc.id
         # Target profiles created by load tests or simulators
-        if doc_id.startswith("locust_user_") or doc_id.startswith("test_user_") or doc_id.startswith("user_"):
+        if doc_id.startswith(("locust_user_", "test_user_", "user_")):
             print(f"🗑️ Queueing deletion for: {doc_id}")
             batch.delete(doc.reference)
             deleted_count += 1
@@ -35,7 +36,7 @@ def cleanup_leftover_test_users():
     # Commit remaining items in final batch
     if batch_count > 0:
         batch.commit()
-        print(f"✅ Final batch commit completed.")
+        print("✅ Final batch commit completed.")
 
     print(f"\n🎉 Cleanup finished! Total test documents deleted: {deleted_count}")
 
