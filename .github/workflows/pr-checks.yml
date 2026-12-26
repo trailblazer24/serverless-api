@@ -95,52 +95,13 @@ jobs:
         with:
           script: |
             const marker = '<!-- terraform-plan-comment -->';
-            const rawPlan = process.env.PLAN_OUTPUT || process.env.PLAN_STDERR || 'No plan output captured.';
+            const rawPlan = [process.env.PLAN_OUTPUT, process.env.PLAN_STDERR]
+              .filter(Boolean)
+              .join('\n\n') || 'No plan output captured.';
             const maxLen = 60000;
             const planText = rawPlan.length > maxLen
               ? rawPlan.slice(0, maxLen) + '\n... (output truncated)'
               : rawPlan;
-
-            const body = [
-              marker,
-              `#### Terraform Format & Style 🖌 \`${{ steps.fmt.outcome }}\``,
-              `#### Terraform Initialization ⚙️ \`${{ steps.init.outcome }}\``,
-              `#### Terraform Validation 🤖 \`${{ steps.validate.outcome }}\``,
-              `#### Terraform Plan 📖 \`${{ steps.plan.outcome }}\``,
-              '',
-              '<details><summary>Show Plan</summary>',
-              '',
-              '```terraform',
-              planText,
-              '```',
-              '',
-              '</details>',
-              '',
-              `*Pushed by: @${{ github.actor }}, Action: \`${{ github.event_name }}\`*`
-            ].join('\n');
-
-            const { data: comments } = await github.rest.issues.listComments({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-            });
-
-            const existing = comments.find(c => c.body && c.body.includes(marker));
-            if (existing) {
-              await github.rest.issues.updateComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                comment_id: existing.id,
-                body,
-              });
-            } else {
-              await github.rest.issues.createComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: context.issue.number,
-                body,
-              });
-            }
 
       - name: Fail Job if Format or Plan Failed
         if: steps.fmt.outcome == 'failure' || steps.plan.outcome == 'failure'
