@@ -1,6 +1,8 @@
 import random
 import uuid
-from locust import HttpUser, task, between
+
+from locust import HttpUser, between, task
+
 
 class EnterpriseAPIUser(HttpUser):
     wait_time = between(0.2, 0.5)

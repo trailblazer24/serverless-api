@@ -1,12 +1,13 @@
-import os
 import json
+import os
 import time
+
 import requests
 from dotenv import load_dotenv
 from google import genai
+from google.cloud import bigquery
 from google.genai import types
 from google.genai.errors import ClientError
-from google.cloud import bigquery
 
 load_dotenv()  # Load environment variables from .env file
 
@@ -40,7 +41,7 @@ def run_bigquery_sql(sql_query: str) -> str:
         results = [dict(row) for row in query_job.result()]
         return json.dumps(results, default=str)
     except Exception as e:
-        error_msg = f"Error executing BigQuery query: {str(e)}"
+        error_msg = f"Error executing BigQuery query: {e!s}"
         print(f"⚠️ {error_msg}")
         return json.dumps({"error": error_msg})
 
@@ -65,7 +66,7 @@ def send_gateway_alert(anomaly_type: str, severity: str, details: str) -> str:
             "response": response.json() if response.ok else response.text
         })
     except Exception as e:
-        error_msg = f"Failed to reach API Gateway: {str(e)}"
+        error_msg = f"Failed to reach API Gateway: {e!s}"
         print(f"⚠️ {error_msg}")
         return json.dumps({"error": error_msg})
 
@@ -86,7 +87,7 @@ def safe_generate_content(contents, config, model="gemini-3.6-flash", retries=3)
                 print(f"⏳ Rate limit hit. Pausing for {wait_time}s before retrying...")
                 time.sleep(wait_time)
             else:
-                raise e
+                raise
 
 
 # ==========================================

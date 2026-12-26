@@ -1,6 +1,7 @@
-import time
 import json
 import random
+import time
+
 from google.cloud import pubsub_v1
 
 PROJECT_ID = "flash-gasket-486800-p9"

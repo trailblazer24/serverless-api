@@ -1,5 +1,5 @@
 import os
-from unittest.mock import patch, MagicMock
+from unittest.mock import MagicMock, patch
 
 # Set dummy environment variables for GCP SDKs
 os.environ["GCP_PROJECT_ID"] = "test-project-id"
@@ -15,8 +15,9 @@ bq_patcher.start()
 fs_patcher.start()
 
 # Import main after mocks are active
-from main import app
 from fastapi.testclient import TestClient
+
+from main import app
 
 client = TestClient(app)
 

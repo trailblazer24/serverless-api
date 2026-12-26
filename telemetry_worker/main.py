@@ -1,6 +1,7 @@
 import base64
-import json
 import datetime
+import json
+
 import functions_framework
 from google.cloud import bigquery
 
@@ -24,7 +25,7 @@ def sanitize_and_insert(cloud_event):
 
         # Ensure 'timestamp' exists and is valid ISO format for partitioning
         if not data.get("timestamp"):
-            data["timestamp"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+            data["timestamp"] = datetime.datetime.now(datetime.UTC).isoformat()
 
         # Stream row into BigQuery optimized table
         errors = bq_client.insert_rows_json(TABLE_ID, [data])
@@ -34,4 +35,4 @@ def sanitize_and_insert(cloud_event):
             print(f"✅ [Gen 2] Successfully inserted event into {TABLE_ID}")
 
     except Exception as e:
-        print(f"⚠️ Error processing telemetry event: {str(e)}")
+        print(f"⚠️ Error processing telemetry event: {e!s}")
