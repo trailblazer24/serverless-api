@@ -9,7 +9,8 @@ WORKDIR /app
 
 # Copy dependency list and install without caching junk files
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir --upgrade pip setuptools wheel \
+    && pip install --no-cache-dir -r requirements.txt
 
 # Copy application code and grant ownership to the non-root user
 COPY . .
