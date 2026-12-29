@@ -41,7 +41,7 @@ variable "bigquery_table_id" {
 }
 
 variable "cloud_run_image" {
-  description = "Container image URL hosted on Artifact Registry"
+  description = "Full Artifact Registry container image URI (tagged with commit SHA) for Cloud Run"
   type        = string
-  default     = "northamerica-northeast1-docker.pkg.dev/flash-gasket-486800-p9/api-repo/serverless-api:v2"
+  default     = "northamerica-northeast1-docker.pkg.dev/flash-gasket-486800-p9/api-repo/serverless-api:latest"
 }
